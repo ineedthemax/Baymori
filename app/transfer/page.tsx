@@ -28,7 +28,7 @@ export default function TransferPage() {
           <article><strong>Stay in control</strong><p>Nothing is transferred or reconfigured without a defined scope and approval.</p></article>
         </div>
         <section className="transfer-form-section" aria-label="Migration assessment request">
-          <div className="transfer-form-head"><h2>Tell us about your website.</h2><p>Complete the short form below. No passwords or payment information needed.</p></div>
+          <div className="transfer-form-head"><h2>Tell us about your website.</h2><p>Tell us about your current setup. The form prepares an email draft, and we receive your request when you send it. No passwords or payment information needed.</p></div>
           <InquiryForm kind="transfer"/>
           <p className="form-note">Requesting an assessment does not authorize a transfer.</p>
         </section>

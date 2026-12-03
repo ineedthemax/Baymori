@@ -10,9 +10,11 @@ for (const file of required) {
 }
 if (existsSync(join(root, 'index.html'))) {
   const home = readFileSync(join(root, 'index.html'), 'utf8');
-  for (const label of ['Less busywork.', 'More business.', 'Continue in email']) {
+  for (const label of ['Websites that help customers find you and get in touch.', 'Websites we’ve built.', 'Open email draft', 'hello@baymori.com']) {
     if (!home.includes(label)) failures.push(`Missing homepage content: ${label}`);
   }
+  if (/\$(99|199)\b/.test(home)) failures.push('Unapproved care rates appear on the homepage');
+  if (home.indexOf('id="work"') > home.indexOf('id="integrations"')) failures.push('Selected work should appear before integrations');
   const refs = [...home.matchAll(/(?:src|href)="(\/(?!\/)[^"?#]+)(?:[?#][^"]*)?"/g)].map(m=>m[1]);
   for (const ref of refs) {
     const trimmed = ref.replace(/^\/+/, '');
@@ -23,7 +25,7 @@ if (existsSync(join(root, 'index.html'))) {
 }
 if (existsSync(join(root, 'transfer/index.html'))) {
   const transfer=readFileSync(join(root, 'transfer/index.html'), 'utf8');
-  if (!transfer.includes('Continue in email')) failures.push('Transfer page missing native inquiry form');
+  if (!transfer.includes('Open email draft') || !transfer.includes('Hit Send in your email app') || !transfer.includes('hello@baymori.com')) failures.push('Transfer page missing native inquiry form');
 }
 if (failures.length) {
   console.error('Static export verification failed:\n' + failures.map(x=>' - '+x).join('\n'));
