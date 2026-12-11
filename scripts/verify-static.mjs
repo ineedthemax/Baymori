@@ -10,7 +10,7 @@ for (const file of required) {
 }
 if (existsSync(join(root, 'index.html'))) {
   const home = readFileSync(join(root, 'index.html'), 'utf8');
-  for (const label of ['Less busywork.', 'More business.', 'Continue in email']) {
+  for (const label of ['Less busywork.', 'More business.', 'Send inquiry']) {
     if (!home.includes(label)) failures.push(`Missing homepage content: ${label}`);
   }
   const refs = [...home.matchAll(/(?:src|href)="(\/(?!\/)[^"?#]+)(?:[?#][^"]*)?"/g)].map(m=>m[1]);
@@ -23,7 +23,7 @@ if (existsSync(join(root, 'index.html'))) {
 }
 if (existsSync(join(root, 'transfer/index.html'))) {
   const transfer=readFileSync(join(root, 'transfer/index.html'), 'utf8');
-  if (!transfer.includes('Continue in email')) failures.push('Transfer page missing native inquiry form');
+  if (!transfer.includes('Send inquiry')) failures.push('Transfer page missing native inquiry form');
 }
 if (failures.length) {
   console.error('Static export verification failed:\n' + failures.map(x=>' - '+x).join('\n'));
